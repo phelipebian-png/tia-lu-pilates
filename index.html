@@ -209,14 +209,14 @@ const COMPRAS={
 "Leite e derivados (cálcio)":["Leite","Iogurte natural","Queijo branco (minas, ricota)"],
 "Frutas, verduras e legumes":["Banana, mamão, laranja","Maçã ou pera","Couve, brócolis, espinafre","Tomate, cenoura, abóbora","Alface e rúcula"],
 "Cereais e fibras":["Arroz (integral, se gostar)","Aveia","Pão integral","Batata-doce, mandioca, inhame"],
-"Gorduras boas e outros":["Azeite","Castanhas ou amendoim sem sal","Água e chás sem açúcar"]};
+"Gorduras boas e outros":["Azeite","Amendoim, nozes ou amêndoas sem sal","Água e chás sem açúcar"]};
 const CARD=[
 ["Seg","Pão integral com ovo mexido e mamão","Frango grelhado, arroz, feijão, couve refogada, salada","Sopa de legumes com frango desfiado"],
 ["Ter","Iogurte natural com aveia e banana","Peixe assado, purê de batata-doce, brócolis","Omelete com tomate e salada verde"],
 ["Qua","Café com leite, pão com queijo branco e fruta","Carne magra moída com legumes, arroz, feijão","Caldo de feijão com couve e ovo"],
 ["Qui","Mingau de aveia com leite e canela","Sardinha ou tilápia, arroz, lentilha, salada colorida","Sanduíche de frango desfiado e rúcula"],
 ["Sex","Tapioca com queijo e fruta","Frango ao molho de tomate, mandioca, couve","Sopa de abóbora com carne desfiada"],
-["Sáb","Ovos mexidos, pão integral, laranja","Feijão, arroz, bife acebolado, salada de legumes","Iogurte com fruta e castanhas, ou o que preferir leve"],
+["Sáb","Ovos mexidos, pão integral, laranja","Feijão, arroz, bife acebolado, salada de legumes","Iogurte com fruta e amêndoas, ou o que preferir leve"],
 ["Dom","Vitamina de leite com banana e aveia","Almoço da família: prato colorido, metade de verduras e legumes","Sopa ou omelete com salada"]];
 
 function dotsSemana(){
@@ -230,7 +230,7 @@ function alimHTML(){
   const r=regDia(hojeK());
   const refs=REFS.map(([k,n])=>`<button class="ref${r.r[k]?" feito":""}" data-act="ref" data-k="${k}"><span class="chk">${r.r[k]?"✓":""}</span>${n}</button>`).join("");
   const compras=Object.entries(COMPRAS).map(([g,l])=>`<p class="sem" style="margin-bottom:2px">${g}</p>`+l.map(i=>`<button class="ref${sa.compras[i]?" feito":""}" data-act="compra" data-k="${i.replace(/"/g,"")}" style="min-height:48px;padding:10px 14px;margin:4px 0"><span class="chk">${sa.compras[i]?"✓":""}</span>${i}</button>`).join("")).join("");
-  const cardapio=`<table class="cd"><tr><th>Dia</th><th>Café</th><th>Almoço</th><th>Jantar</th></tr>`+CARD.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join("")+`</table><p class="muted sm">Nos lanches: fruta, iogurte natural ou queijo branco com pão integral, um punhado de castanhas. Troque à vontade por comidas que você gosta. Respeite alergias, intolerâncias e orientações do seu médico ou nutricionista.</p>`;
+  const cardapio=`<table class="cd"><tr><th>Dia</th><th>Café</th><th>Almoço</th><th>Jantar</th></tr>`+CARD.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join("")+`</table><p class="muted sm">Nos lanches: fruta, iogurte natural ou queijo branco com pão integral, um punhadinho de amendoim, nozes ou amêndoas sem sal. Troque à vontade por comidas que você gosta. Respeite alergias, intolerâncias e orientações do seu médico ou nutricionista.</p>`;
   const fontes=[
 ["Guia Alimentar para a População Brasileira (Ministério da Saúde, 2ª ed., 2014): base do cardápio: comida de verdade, alimentos in natura, evitar ultraprocessados.","https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf"],
 ["Protocolo de Terapia Hormonal na Menopausa (Prefeitura de São Paulo, abr/2025): dieta rica em cálcio, controle de peso, atividade física, evitar álcool, cafeína e picantes se houver fogachos, parar de fumar, via oral não é a melhor em obesidade e dislipidemia.","https://prefeitura.sp.gov.br/documents/d/saude/protocolo_terapia_hormonal_menopausa_abril25-pdf"],
@@ -262,7 +262,12 @@ ${cnt("🥦 Frutas, verduras e legumes",r.fv,FVM,"fv","Meta prática do app, nã
 <li><b>Sal:</b> comer salgado demais está ligado a perda de osso. Tempere com ervas, alho e limão.</li>
 <li><b>Cigarro:</b> parar de fumar é recomendado pelo protocolo de São Paulo e pelo guia de osteoporose.</li>
 <li><b>Procure emergência imediatamente (SAMU 192)</b> se tiver dor no peito, falta de ar, dor ou inchaço em uma perna, dor de cabeça forte ou alteração na fala ou na visão. Avise o médico logo se tiver sangramento vaginal inesperado. A terapia hormonal precisa de acompanhamento médico regular; o protocolo de São Paulo cita consultas a cada 6 a 12 meses.</li></ul></div></details>
-<details class="ex"><summary><span class="n">3</span><span class="t"><b>Cardápio sugerido da semana</b></span></summary><div class="corpo">${cardapio}</div></details>
+<details class="ex"><summary><span class="n">3</span><span class="t"><b>Cuidados extras para você</b></span></summary><div class="corpo"><p class="muted sm">Orientações ajustadas para o seu caso. Valide com seu médico ou nutricionista.</p><ul>
+<li><b>Para cuidar do fígado:</b> reduza álcool, açúcar, frituras e ultraprocessados. Priorize fibras, verduras, legumes, peixes e gorduras boas, como azeite.</li>
+<li><b>Selênio:</b> evite suplementos que tenham selênio (confira o rótulo de polivitamínicos). Castanha-do-pará: no máximo 1 por dia, ou nenhuma.</li>
+<li><b>Ferro:</b> não tome suplemento de ferro e não exagere em alimentos fortificados com ferro, a menos que sua médica indique.</li>
+<li><b>Hormônios:</b> o mais útil na mesa é manter cálcio, proteína e vitamina D, com um pouco de sol. Leve suas dúvidas à sua médica.</li></ul></div></details>
+<details class="ex"><summary><span class="n">4</span><span class="t"><b>Cardápio sugerido da semana</b></span></summary><div class="corpo">${cardapio}</div></details>
 <h2 style="margin-top:22px">🛒 Lista de compras</h2><p class="muted sm">Toque para marcar o que já tem ou já comprou.</p>${compras}
 <p><button class="sec" data-act="limpac">Limpar lista</button></p>
 <div class="card"><h3>📚 Fontes</h3><ul class="fontes">${fontes.map(([t,u])=>`<li>${t}<br><a href="${u}" target="_blank" rel="noopener">${u}</a></li>`).join("")}</ul><p class="muted sm">Os dados que você marca ficam só neste celular. Nada é enviado a nenhum servidor.</p></div></div>`}
