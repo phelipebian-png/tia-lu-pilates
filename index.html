@@ -48,7 +48,7 @@ button:focus-visible,summary:focus-visible{outline:4px solid #1d4ed8;outline-off
 .chk{flex:0 0 36px;height:36px;border:3px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:24px;color:#fff}
 .ex.feito .chk{background:var(--ok);border-color:var(--ok)}
 .tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:center;gap:8px;padding:8px}
-.tabs button{flex:1;max-width:240px;background:var(--main2);color:var(--main)}
+.tabs button{flex:1;max-width:240px;padding:12px 6px;font-size:18px;background:var(--main2);color:var(--main)}
 .tabs button.on{background:var(--main);color:#fff}
 .festa{text-align:center;font-size:24px}
 .fig{width:100%;max-width:420px;display:block;margin:12px auto 4px;background:#fbfffc;border:2px solid var(--line);border-radius:14px;cursor:pointer}
@@ -57,11 +57,29 @@ button:focus-visible,summary:focus-visible{outline:4px solid #1d4ed8;outline-off
 .evitar{background:#fee2e2;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:18px}
 .vid{display:inline-block;margin-top:10px;font-weight:700;color:var(--main)}
 .seg li{margin:6px 0}
+.cnt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}
+.cnt b{font-size:28px;min-width:90px;text-align:center}
+.cnt button{min-width:64px}
+.ref{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);margin:8px 0}
+.ref .chk{flex:0 0 36px}
+.ref.feito{background:var(--okbg);border-color:var(--ok)}
+.ref.feito .chk{background:var(--ok);border-color:var(--ok)}
+.sem7{display:flex;gap:6px;justify-content:space-between}
+.sem7 div{flex:1;text-align:center;font-size:15px;border:2px solid var(--line);border-radius:10px;padding:6px 0;background:#fff}
+.sem7 div.ok{background:var(--okbg);border-color:var(--ok)}
+.sem7 div b{display:block;font-size:20px}
+table.cd{width:100%;border-collapse:collapse;font-size:17px}
+table.cd td,table.cd th{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+table.cd th{background:var(--main2);color:var(--main)}
+.alim ul{padding-left:22px}.alim li{margin:6px 0}
+.fontes li{font-size:16px;margin:8px 0;word-break:break-word}
+.fontes a{color:var(--main)}
+.sm{font-size:16px}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<nav class="tabs"><button id="t1" class="on">Plano</button><button id="t2">Exercícios</button></nav>
+<nav class="tabs"><button id="t1" class="on">Plano</button><button id="t2">Exercícios</button><button id="t3">Alimentação</button></nav>
 <script>
 const EX={
 aquec:{nome:"Aquecimento: marcha parada",desc:"Solte o corpo antes de começar.",passos:["Fique em pé de frente para a parede, a um passo de distância.","Apoie as mãos na parede na altura do ombro.","Levante um joelho de cada vez, devagar, como se caminhasse parada.","Respire de forma natural."],dica:"Se sentir tontura, pare e sente-se."},
@@ -163,6 +181,92 @@ const KEY="tiaLuPilates30";
 let st={feitos:{},ex:{}};
 try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
 function salvar(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+// ===== ALIMENTAÇÃO (dados só neste aparelho) =====
+const AKEY="tiaLuAlim";
+let sa={dias:{},compras:{},meta:8};
+try{sa=Object.assign(sa,JSON.parse(localStorage.getItem(AKEY))||{})}catch(e){}
+function asalvar(){try{localStorage.setItem(AKEY,JSON.stringify(sa))}catch(e){}}
+function hojeK(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function regDia(k){return sa.dias[k]||(sa.dias[k]={r:{},agua:0,ca:0,fv:0})}
+const REFS=[["cafe","☕ Café da manhã"],["lm","🍎 Lanche da manhã"],["alm","🍲 Almoço"],["lt","🥛 Lanche da tarde"],["jan","🍽 Jantar"]];
+const CM=3,FVM=5;
+function alimAct(a,k){
+  const r=regDia(hojeK());
+  if(a==="ref"){if(r.r[k])delete r.r[k];else r.r[k]=1}
+  else if(a==="agua+")r.agua=Math.min(20,r.agua+1);
+  else if(a==="agua-")r.agua=Math.max(0,r.agua-1);
+  else if(a==="meta+")sa.meta=Math.min(14,sa.meta+1);
+  else if(a==="meta-")sa.meta=Math.max(1,sa.meta-1);
+  else if(a==="ca+")r.ca=Math.min(10,r.ca+1);
+  else if(a==="ca-")r.ca=Math.max(0,r.ca-1);
+  else if(a==="fv+")r.fv=Math.min(15,r.fv+1);
+  else if(a==="fv-")r.fv=Math.max(0,r.fv-1);
+  else if(a==="compra"){if(sa.compras[k])delete sa.compras[k];else sa.compras[k]=1}
+  else if(a==="limpac")sa.compras={};
+  asalvar()}
+const COMPRAS={
+"Proteínas":["Ovos","Frango ou peixe (sardinha, tilápia)","Feijão, lentilha ou grão-de-bico","Carne magra","Tofu (opcional)"],
+"Leite e derivados (cálcio)":["Leite","Iogurte natural","Queijo branco (minas, ricota)"],
+"Frutas, verduras e legumes":["Banana, mamão, laranja","Maçã ou pera","Couve, brócolis, espinafre","Tomate, cenoura, abóbora","Alface e rúcula"],
+"Cereais e fibras":["Arroz (integral, se gostar)","Aveia","Pão integral","Batata-doce, mandioca, inhame"],
+"Gorduras boas e outros":["Azeite","Castanhas ou amendoim sem sal","Água e chás sem açúcar"]};
+const CARD=[
+["Seg","Pão integral com ovo mexido e mamão","Frango grelhado, arroz, feijão, couve refogada, salada","Sopa de legumes com frango desfiado"],
+["Ter","Iogurte natural com aveia e banana","Peixe assado, purê de batata-doce, brócolis","Omelete com tomate e salada verde"],
+["Qua","Café com leite, pão com queijo branco e fruta","Carne magra moída com legumes, arroz, feijão","Caldo de feijão com couve e ovo"],
+["Qui","Mingau de aveia com leite e canela","Sardinha ou tilápia, arroz, lentilha, salada colorida","Sanduíche de frango desfiado e rúcula"],
+["Sex","Tapioca com queijo e fruta","Frango ao molho de tomate, mandioca, couve","Sopa de abóbora com carne desfiada"],
+["Sáb","Ovos mexidos, pão integral, laranja","Feijão, arroz, bife acebolado, salada de legumes","Iogurte com fruta e castanhas, ou o que preferir leve"],
+["Dom","Vitamina de leite com banana e aveia","Almoço da família: prato colorido, metade de verduras e legumes","Sopa ou omelete com salada"]];
+
+function dotsSemana(){
+  let h="";const hoje=new Date();
+  for(let i=6;i>=0;i--){const d=new Date(hoje);d.setDate(hoje.getDate()-i);const r=sa.dias[hojeK(d)];const n=r?Object.keys(r.r).length:0;
+    h+=`<div class="${n>=4?"ok":""}">${["D","S","T","Q","Q","S","S"][d.getDay()]}<b>${n}</b></div>`}
+  return `<div class="sem7">${h}</div><p class="muted sm">Número de refeições marcadas nos últimos 7 dias (de 5).</p>`}
+function cnt(rotulo,val,meta,a,dica){
+  return `<div class="card"><h3>${rotulo}</h3><div class="cnt"><button class="sec" data-act="${a}-" aria-label="menos">−</button><b>${val}${meta?" / "+meta:""}</b><button data-act="${a}+" aria-label="mais">+</button></div>${val>=meta&&meta?`<p style="color:var(--ok);font-weight:700">✓ Meta do dia atingida</p>`:""}<p class="muted sm">${dica}</p></div>`}
+function alimHTML(){
+  const r=regDia(hojeK());
+  const refs=REFS.map(([k,n])=>`<button class="ref${r.r[k]?" feito":""}" data-act="ref" data-k="${k}"><span class="chk">${r.r[k]?"✓":""}</span>${n}</button>`).join("");
+  const compras=Object.entries(COMPRAS).map(([g,l])=>`<p class="sem" style="margin-bottom:2px">${g}</p>`+l.map(i=>`<button class="ref${sa.compras[i]?" feito":""}" data-act="compra" data-k="${i.replace(/"/g,"")}" style="min-height:48px;padding:10px 14px;margin:4px 0"><span class="chk">${sa.compras[i]?"✓":""}</span>${i}</button>`).join("")).join("");
+  const cardapio=`<table class="cd"><tr><th>Dia</th><th>Café</th><th>Almoço</th><th>Jantar</th></tr>`+CARD.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join("")+`</table><p class="muted sm">Nos lanches: fruta, iogurte natural ou queijo branco com pão integral, um punhado de castanhas. Troque à vontade por comidas que você gosta. Respeite alergias, intolerâncias e orientações do seu médico ou nutricionista.</p>`;
+  const fontes=[
+["Guia Alimentar para a População Brasileira (Ministério da Saúde, 2ª ed., 2014): base do cardápio: comida de verdade, alimentos in natura, evitar ultraprocessados.","https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf"],
+["Protocolo de Terapia Hormonal na Menopausa (Prefeitura de São Paulo, abr/2025): dieta rica em cálcio, controle de peso, atividade física, evitar álcool, cafeína e picantes se houver fogachos, parar de fumar, via oral não é a melhor em obesidade e dislipidemia.","https://prefeitura.sp.gov.br/documents/d/saude/protocolo_terapia_hormonal_menopausa_abril25-pdf"],
+["The clinician's guide to prevention and treatment of osteoporosis (Osteoporosis International, 2022): cálcio 1.200 mg/dia (dieta em primeiro lugar), vitamina D 800 a 1.000 UI/dia, limite 4.000 UI, álcool e sal em excesso prejudicam o osso.","https://pmc.ncbi.nlm.nih.gov/articles/PMC9546973/"],
+["Estudo piloto sobre suco de toranja (grapefruit) e estradiol oral em mulheres na pós-menopausa: pode aumentar a absorção do estradiol (pequeno estudo, resultado preliminar).","https://pubmed.ncbi.nlm.nih.gov/12749182/"],
+["Declaração de posição sobre terapia hormonal 2022 (The North American Menopause Society): a terapia deve ser individualizada e reavaliada com o médico.","https://pubmed.ncbi.nlm.nih.gov/35797481/"]];
+  return `<div class="alim"><h1>Alimentação</h1><p class="muted" style="font-size:22px;font-weight:700;margin-top:0">Comer bem, com calma e sem pressão</p>
+<div class="card aviso"><b>⚠ Informação geral, não é orientação médica</b><p>Este conteúdo reúne recomendações gerais de fontes públicas e não substitui consulta. Como você usa hormônio e talvez outros remédios, mostre este plano ao seu <b>médico ou nutricionista</b> antes de mudar a alimentação ou tomar suplementos. Não é dieta de emagrecimento nem trata doenças. Se tiver diabetes, problema nos rins, no coração, no fígado ou alergia alimentar, siga a orientação do seu médico.</p></div>
+<div class="card"><h3>Hoje: minhas refeições</h3>${refs}<p class="muted sm">Toque para marcar o que você já comeu. Não precisa ser perfeito.</p></div>
+${cnt("💧 Água de hoje (copos)",r.agua,sa.meta,"agua","Meta prática do app, não é recomendação oficial. Ajuste conforme seu médico (quem tem problema no coração ou nos rins pode precisar limitar líquidos). Água e chás sem açúcar contam.")}
+<div class="card" style="padding:10px 16px"><div class="cnt" style="margin:0"><span class="muted sm" style="flex:1">Mudar a meta de copos:</span><button class="sec" data-act="meta-" aria-label="menos">−</button><b style="font-size:22px;min-width:40px">${sa.meta}</b><button class="sec" data-act="meta+" aria-label="mais">+</button></div></div>
+${cnt("🥛 Cálcio: porções de hoje",r.ca,CM,"ca","Meta prática do app, não oficial. 1 porção: um copo de leite, um pote de iogurte ou uma fatia de queijo branco. 3 porções dão cerca de 900 mg de cálcio; o resto vem de couve, brócolis, sardinha e outros alimentos.")}
+${cnt("🥦 Frutas, verduras e legumes",r.fv,FVM,"fv","Meta prática do app, não oficial. Fibras vêm daí, do feijão e de grãos integrais. Aumente aos poucos e beba água.")}
+<div class="card"><h3>Meus últimos 7 dias</h3>${dotsSemana()}</div>
+<details class="ex"><summary><span class="n">1</span><span class="t"><b>O básico do prato</b></span></summary><div class="corpo"><ul>
+<li><b>Prato colorido:</b> metade de verduras e legumes, um pouco de arroz ou raiz, feijão e uma proteína. (Guia Alimentar)</li>
+<li><b>Comida de verdade:</b> prefira alimentos frescos; evite biscoitos recheados, refrigerantes, salgadinhos e embutidos. (Guia Alimentar)</li>
+<li><b>Proteína em todas as refeições:</b> ovos, feijão, frango, peixe, leite e iogurte ajudam a manter os músculos, junto com os exercícios. Esta é uma orientação geral do app; a quantidade certa para você deve ser definida pela nutricionista.</li>
+<li><b>Cálcio:</b> a meta geral é 1.200 mg por dia para mulheres acima de 50 anos (antes disso, pergunte ao médico a sua meta), começando pela comida; suplemento só se faltar e com orientação. (Guia de osteoporose, 2022)</li>
+<li><b>Vitamina D:</b> o geral é 800 a 1.000 UI/dia, com limite de 4.000. Um pouco de sol e alimentos como sardinha e ovo ajudam. Pergunte ao médico se vale medir a vitamina D antes de tomar suplemento.</li>
+<li><b>Fibras:</b> frutas, verduras, feijão e aveia ajudam o intestino e a saciedade.</li>
+<li><b>Sem restrição:</b> salvo orientação do seu médico, nenhum alimento é proibido. Evite cortar grupos inteiros de comida.</li></ul></div></details>
+<details class="ex"><summary><span class="n">2</span><span class="t"><b>Pontos de atenção com hormônio</b></span></summary><div class="corpo"><ul>
+<li><b>Toranja (grapefruit):</b> um estudo pequeno viu que o suco pode aumentar o estradiol tomado por via oral. Pergunte ao médico se pode (inclusive o suco) e evite exagerar.</li>
+<li><b>Álcool, cafeína e comidas picantes:</b> podem piorar os calores (fogachos); se o café piorar, troque por leite puro ou chá sem cafeína. Mais de 2 doses de álcool por dia também prejudicam os ossos.</li>
+<li><b>Peso e colesterol:</b> o protocolo de São Paulo cita controle de peso e diz que, em obesidade ou colesterol alto, a via oral do hormônio não é a melhor. Converse com o médico sobre a forma do seu hormônio. Não pare nem troque o hormônio por conta própria.</li>
+<li><b>Suplementos, chás e fitoterápicos</b> (como soja concentrada ou cápsulas de ervas): conte sempre ao médico antes de usar, pois podem interagir com remédios.</li>
+<li><b>Cálcio em cápsula:</b> até 500 mg por vez para absorver melhor, e só se o médico indicar. Suplemento em excesso pode aumentar o risco de pedra nos rins.</li>
+<li><b>Sal:</b> comer salgado demais está ligado a perda de osso. Tempere com ervas, alho e limão.</li>
+<li><b>Cigarro:</b> parar de fumar é recomendado pelo protocolo de São Paulo e pelo guia de osteoporose.</li>
+<li><b>Procure emergência imediatamente (SAMU 192)</b> se tiver dor no peito, falta de ar, dor ou inchaço em uma perna, dor de cabeça forte ou alteração na fala ou na visão. Avise o médico logo se tiver sangramento vaginal inesperado. A terapia hormonal precisa de acompanhamento médico regular; o protocolo de São Paulo cita consultas a cada 6 a 12 meses.</li></ul></div></details>
+<details class="ex"><summary><span class="n">3</span><span class="t"><b>Cardápio sugerido da semana</b></span></summary><div class="corpo">${cardapio}</div></details>
+<h2 style="margin-top:22px">🛒 Lista de compras</h2><p class="muted sm">Toque para marcar o que já tem ou já comprou.</p>${compras}
+<p><button class="sec" data-act="limpac">Limpar lista</button></p>
+<div class="card"><h3>📚 Fontes</h3><ul class="fontes">${fontes.map(([t,u])=>`<li>${t}<br><a href="${u}" target="_blank" rel="noopener">${u}</a></li>`).join("")}</ul><p class="muted sm">Os dados que você marca ficam só neste celular. Nada é enviado a nenhum servidor.</p></div></div>`}
+
 let aba="plano",sel=null;
 const app=document.getElementById("app");
 const nFeitos=()=>Object.keys(st.feitos).length;
@@ -173,6 +277,8 @@ function exHTML(id,reps,i,d){
 function render(){
   document.getElementById("t1").className=aba==="plano"?"on":"";
   document.getElementById("t2").className=aba==="ex"?"on":"";
+  document.getElementById("t3").className=aba==="alim"?"on":"";
+  if(aba==="alim"){app.innerHTML=alimHTML();return}
   if(aba==="ex"){
     app.innerHTML=`<h1>Todos os exercícios</h1><p class="muted">Toque em um exercício para ver como fazer.</p>`+Object.keys(EX).map((id,i)=>{const e=EX[id];return `<details class="ex"><summary><span class="n">${i+1}</span><span class="t"><b>${e.nome}</b></span></summary>${corpo(id)}</details>`}).join("");
     return}
@@ -193,6 +299,8 @@ function render(){
   app.innerHTML=h}
 app.addEventListener("click",e=>{
   const t=e.target;
+  const ac=t.closest&&t.closest("[data-act]");
+  if(ac&&aba==="alim"){alimAct(ac.dataset.act,ac.dataset.k);const y=scrollY;render();scrollTo(0,y);return}
   const chk=t.closest(".chk");
   if(chk){e.preventDefault();const k=chk.dataset.k;if(st.ex[k])delete st.ex[k];else st.ex[k]=1;salvar();chk.textContent=st.ex[k]?"✓":"";chk.closest(".ex").classList.toggle("feito",!!st.ex[k]);return}
   const dia=t.closest("[data-d]");
@@ -206,6 +314,7 @@ app.addEventListener("click",e=>{
 });
 document.getElementById("t1").onclick=()=>{aba="plano";sel=null;render()};
 document.getElementById("t2").onclick=()=>{aba="ex";render();scrollTo(0,0)};
+document.getElementById("t3").onclick=()=>{aba="alim";sel=null;render();scrollTo(0,0)};
 render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))try{navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{})}catch(e){}
 </script>
