@@ -207,7 +207,7 @@ app.addEventListener("click",e=>{
 document.getElementById("t1").onclick=()=>{aba="plano";sel=null;render()};
 document.getElementById("t2").onclick=()=>{aba="ex";render();scrollTo(0,0)};
 render();
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))try{navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{})}catch(e){}
 </script>
 </body>
 </html>
