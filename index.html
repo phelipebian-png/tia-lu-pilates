@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tia Lu do Pilates</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#006437">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f2faf5;--card:#fff;--ink:#14261c;--muted:#4f6157;--main:#006437;--main2:#d5eddf;--ok:#15803d;--okbg:#dcfce7;--line:#cfe3d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:32px;margin:8px 0 4px;line-height:1.2}
+h2{font-size:26px;margin:0 0 8px}
+h3{font-size:22px;margin:0}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.bar{height:22px;background:var(--line);border-radius:12px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.aviso{background:#fef3c7;border-color:#f5d56b}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px 20px;min-height:56px;cursor:pointer;background:var(--main);color:#fff}
+button.sec{background:var(--main2);color:var(--main)}
+button.ok{background:var(--ok)}
+button:focus-visible,summary:focus-visible{outline:4px solid #1d4ed8;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.dia{padding:0;min-height:64px;font-size:24px;background:var(--card);color:var(--ink);border:2px solid var(--line);position:relative}
+.dia.feito{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.dia.hoje{border-color:var(--main);box-shadow:0 0 0 3px var(--main2)}
+.dia.descanso::after{content:"☾";position:absolute;top:2px;right:6px;font-size:14px}
+.dia small{display:block;font-size:13px;font-weight:600;margin-top:-4px}
+.sem{font-weight:700;margin:18px 0 6px;color:var(--main)}
+.ex{border:2px solid var(--line);border-radius:14px;margin:10px 0;background:#fff}
+.ex summary{list-style:none;cursor:pointer;padding:14px;display:flex;gap:12px;align-items:center}
+.ex summary::-webkit-details-marker{display:none}
+.ex .n{flex:0 0 40px;height:40px;border-radius:50%;background:var(--main2);color:var(--main);font-weight:800;display:grid;place-items:center}
+.ex .t{flex:1}
+.ex .t b{display:block;font-size:22px}
+.ex .t span{color:var(--main);font-weight:700}
+.ex .corpo{padding:0 16px 16px;border-top:1px solid var(--line)}
+.ex ol{padding-left:24px;margin:10px 0}
+.ex li{margin:6px 0}
+.dica{background:var(--main2);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:18px}
+.chk{flex:0 0 36px;height:36px;border:3px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:24px;color:#fff}
+.ex.feito .chk{background:var(--ok);border-color:var(--ok)}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:center;gap:8px;padding:8px}
+.tabs button{flex:1;max-width:240px;background:var(--main2);color:var(--main)}
+.tabs button.on{background:var(--main);color:#fff}
+.festa{text-align:center;font-size:24px}
+.fig{width:100%;max-width:420px;display:block;margin:12px auto 4px;background:#fbfffc;border:2px solid var(--line);border-radius:14px;cursor:pointer}
+.figs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.figs .fig{max-width:48%}
+.figdica{text-align:center;font-size:16px;color:var(--muted);margin:0 0 8px}
+.evitar{background:#fee2e2;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:18px}
+.vid{display:inline-block;margin-top:10px;font-weight:700;color:var(--main)}
+.seg li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="tabs"><button id="t1" class="on">Plano</button><button id="t2">Exercícios</button></nav>
+<script>
+const EX={
+aquec:{nome:"Aquecimento: marcha parada",desc:"Solte o corpo antes de começar.",passos:["Fique em pé de frente para a parede, a um passo de distância.","Apoie as mãos na parede na altura do ombro.","Levante um joelho de cada vez, devagar, como se caminhasse parada.","Respire de forma natural."],dica:"Se sentir tontura, pare e sente-se."},
+desce:{nome:"Descida de coluna",desc:"Alonga as costas, uma vértebra de cada vez.",passos:["Fique de costas para a parede, com os calcanhares um pouco afastados dela e as costas encostadas.","Solte o queixo no peito e vá descendo a cabeça, os ombros e depois o tronco, devagar.","Deixe os braços caírem, joelhos levemente dobrados.","Volte devagar, encostando uma parte da coluna de cada vez."],dica:"Vá só até onde for confortável. Não force."},
+cadeira:{nome:"Cadeirinha na parede",desc:"Fortalece as pernas e o bumbum.",passos:["Encoste as costas na parede, pés afastados na largura do quadril.","Deslize para baixo, dobrando os joelhos só um pouco.","Segure, respirando normalmente.","Suba devagar apoiando as costas na parede."],dica:"Comece com pouca descida. Os joelhos não passam da ponta dos pés."},
+flex:{nome:"Flexão em pé na parede",desc:"Fortalece braços, peito e ombros.",passos:["Fique de frente para a parede, mãos na altura do peito, um pouco mais largas que os ombros.","Afaste os pés um passo da parede, corpo reto.","Dobre os cotovelos e aproxime o peito da parede.","Empurre e volte à posição."],dica:"Quanto mais perto dos pés da parede, mais fácil."},
+ponte:{nome:"Ponte com pés na parede",desc:"Fortalece bumbum, costas e abdômen.",passos:["Deite-se de barriga para cima, com o bumbum perto da parede.","Apoie os pés na parede, joelhos dobrados, na largura do quadril.","Empurre os pés na parede e suba o quadril devagar.","Desça devagar, vértebra por vértebra."],dica:"Use um tapete ou colchonete. Não force o pescoço."},
+circulos:{nome:"Círculos com a perna",desc:"Mobilidade do quadril e firmeza do abdômen.",passos:["Deitada de costas, pés na parede, joelhos dobrados.","Estique uma perna para cima, apoiada na parede se precisar.","Faça pequenos círculos no ar com ela.","Troque o sentido e depois a perna."],dica:"Mantenha o quadril parado no chão."},
+lateral:{nome:"Elevação lateral da perna",desc:"Fortalece quadril e lateral das pernas.",passos:["Fique em pé de lado para a parede, apoiando a mão nela.","Leve uma perna para o lado, sem inclinar o corpo.","Volte devagar sem encostar o pé no chão.","Troque de lado."],dica:"Movimento pequeno e controlado vale mais que alto."},
+calc:{nome:"Elevação de calcanhares",desc:"Fortalece panturrilhas e melhora o equilíbrio.",passos:["Em pé, de frente para a parede, mãos apoiadas nela.","Suba na ponta dos pés devagar.","Segure um instante.","Desça devagar."],dica:"Mantenha a parede como apoio o tempo todo."},
+anjo:{nome:"Anjo na parede",desc:"Melhora a postura de ombros e costas.",passos:["Encoste costas, cabeça e bumbum na parede, joelhos levemente dobrados.","Braços abertos em formato de \"W\", encostados na parede.","Suba os braços devagar até esticar, como um \"Y\".","Desça de volta ao \"W\"."],dica:"Se os braços não encostarem, tudo bem. Vá até onde der."},
+cem:{nome:"Respiração dos cem (versão fácil)",desc:"Ativa o abdômen com a respiração.",passos:["Deitada de costas, pés na parede com joelhos dobrados.","Braços esticados ao lado do corpo, palmas para baixo.","Bata levemente os braços para cima e para baixo.","Inspire contando 5 batidas, expire contando 5 batidas."],dica:"Se o pescoço cansar, mantenha a cabeça no chão."},
+prancha:{nome:"Prancha inclinada na parede",desc:"Abdômen forte com pouco esforço.",passos:["De frente para a parede, apoie os antebraços nela.","Afaste os pés para trás, corpo em linha reta.","Aperte a barriga e respire normalmente.","Segure o tempo indicado."],dica:"Não deixe o quadril cair nem subir."},
+toque:{nome:"Toques de pé na parede",desc:"Trabalha o abdômen inferior com cuidado.",passos:["Deitada, pés na parede com joelhos em 90 graus.","Tire um pé da parede e depois o outro, alternando.","Mantenha a lombar firme no chão.","Respire de forma contínua."],dica:"Se a lombar levantar, faça menos movimento."},
+torcao:{nome:"Torção de tronco em pé",desc:"Solta a coluna e a cintura.",passos:["Em pé, de costas para a parede, a um pé de distância.","Gire o tronco e leve as mãos à parede, de um lado.","Volte ao centro e gire para o outro lado.","Mantenha o quadril virado para frente."],dica:"Gire só até onde ficar confortável."},
+flamingo:{nome:"Equilíbrio em uma perna",desc:"Previne quedas e fortalece os tornozelos.",passos:["De lado para a parede, uma mão apoiada.","Levante um pé do chão, joelho dobrado.","Segure o tempo indicado.","Troque de perna."],dica:"Mantenha sempre a mão perto da parede."},
+alonga_c:{nome:"Alongar panturrilha",desc:"Alivia a parte de trás das pernas.",passos:["De frente para a parede, mãos apoiadas.","Leve uma perna para trás, calcanhar no chão.","Dobre a perna da frente até sentir o alongamento atrás.","Troque de perna."],dica:"Alongue sem dor. Sinta só um puxar leve."},
+alonga_p:{nome:"Alongar peito e ombro",desc:"Abre o peito e alivia os ombros.",passos:["Em pé ao lado da parede, apoie o antebraço nela, cotovelo na altura do ombro.","Gire o tronco devagar para o lado oposto.","Sinta o peito abrindo.","Troque de lado."],dica:"Respire fundo e solte os ombros."},
+pernas:{nome:"Pernas para cima na parede",desc:"Descanso para pernas e costas.",passos:["Deite-se de costas com o bumbum perto da parede.","Suba as pernas e apoie-as na parede.","Braços relaxados ao lado do corpo, olhos fechados.","Respire fundo e devagar."],dica:"Ótimo para pés inchados. Fique o tempo que quiser."}
+};
+
+const EV={aquec:"Evite levantar o joelho alto demais ou balançar o corpo.",desce:"Evite descer de uma vez ou forçar as costas para ir mais fundo. Mantenha os joelhos dobrados.",cadeira:"Evite descer demais no começo e deixar os joelhos passarem da ponta dos pés.",flex:"Evite deixar o quadril cair ou a lombar afundar.",ponte:"Evite subir o quadril além da linha reta e arquear a lombar.",circulos:"Evite levantar o quadril do chão ou fazer círculos grandes.",lateral:"Evite inclinar o tronco para o lado oposto ou balançar a perna.",calc:"Evite subir rápido ou sem apoio na parede.",anjo:"Evite arquear a lombar e levantar os ombros.",cem:"Evite levantar a cabeça se o pescoço doer e deixar a lombar sair do chão.",prancha:"Evite deixar a lombar afundar e prender a respiração.",toque:"Evite deixar a lombar sair do chão. Se sair, faça um movimento menor.",torcao:"Evite girar rápido ou forçar além do conforto. Gire o tronco, não só o quadril.",flamingo:"Evite soltar a parede se sentir tontura e travar o joelho da perna de apoio.",alonga_c:"Evite quicar no alongamento e levantar o calcanhar do chão.",alonga_p:"Evite forçar o ombro ou subir os ombros em direção às orelhas.",pernas:"Evite forçar as pernas esticadas se a parte de trás das coxas puxar demais. Dobre um pouco os joelhos."};
+const FW={H:[174,24],S:[170,42],P:[160,86],K:[160,130],A:[160,176],E:[212,50],W:[248,48]};
+const BW={H:[240,22],S:[240,42],P:[238,86],K:[228,130],A:[222,176],E:[236,68],W:[232,96]};
+const FR={H:[150,22],S:[150,42],P:[150,86],K:[142,130],A:[142,176],K2:[158,130],A2:[158,176],E:[110,76],W:[104,108],E2:[190,76],W2:[196,108]};
+const LY={H:[50,158],S:[80,162],P:[160,164],K:[205,128],A:[250,160],E:[110,164],W:[140,164]};
+const POSES={
+aquec:{a:FW,b:{...FW,K:[182,116],A:[170,150],K2:[160,130],A2:[160,176]}},
+desce:{a:BW,b:{...BW,H:[176,142],S:[205,118],E:[198,140],W:[196,168]}},
+cadeira:{a:BW,b:{...BW,H:[240,48],S:[240,68],P:[238,112],K:[200,128],A:[205,176],E:[228,96],W:[210,114]}},
+flex:{a:{H:[198,52],S:[190,68],P:[160,109],K:[134,144],A:[110,176],E:[222,70],W:[250,68]},b:{H:[231,57],S:[220,72],P:[178,111],K:[143,143],A:[110,176],E:[240,96],W:[250,72]}},
+ponte:{lying:1,a:LY,b:{...LY,P:[160,122],S:[88,156],K:[205,110]}},
+circulos:{lying:1,a:{...LY,K2:[205,128],A2:[250,160],K:[160,114],A:[148,62]},b:{...LY,K2:[205,128],A2:[250,160],K:[168,114],A:[190,66]}},
+lateral:{a:{...FR,E:[110,76],W:[104,108],E2:[205,60],W2:[250,70]},b:{...FR,E:[110,76],W:[104,108],E2:[205,60],W2:[250,70],K:[118,126],A:[92,166],K2:[158,130],A2:[158,176]}},
+calc:{a:FW,b:{...FW,H:[178,18],S:[174,36],P:[164,80],K:[162,124],A:[166,160]}},
+anjo:{a:{...FR,E:[112,66],W:[108,36],E2:[188,66],W2:[192,36]},b:{...FR,E:[116,30],W:[100,8],E2:[184,30],W2:[200,8]}},
+cem:{lying:1,a:{...LY,W:[140,153],K2:[205,128],A2:[250,160]},b:{...LY,W:[140,167],K2:[205,128],A2:[250,160]}},
+prancha:{a:{H:[208,54],S:[200,70],P:[166,110],K:[137,144],A:[110,176],E:[218,72],W:[248,66]},b:{H:[212,56],S:[204,72],P:[168,112],K:[137,144],A:[110,176],E:[220,74],W:[248,66]}},
+toque:{lying:1,a:{...LY,K:[205,126],A:[250,126],K2:[205,126],A2:[250,126]},b:{...LY,K:[190,118],A:[228,134],K2:[205,126],A2:[250,126]}},
+torcao:{a:{...FR,E:[118,58],W:[90,66],E2:[130,64],W2:[100,76]},b:{...FR,E:[182,58],W:[210,66],E2:[170,64],W2:[200,76]}},
+flamingo:{a:{...FR,E:[110,76],W:[104,108],E2:[205,60],W2:[250,72]},b:{...FR,E:[110,76],W:[104,108],E2:[205,60],W2:[250,72],K:[140,112],A:[138,150]}},
+alonga_c:{a:{H:[198,26],S:[190,44],P:[172,88],K:[192,132],A:[185,176],K2:[160,134],A2:[128,176],E:[222,54],W:[250,52]},b:{H:[206,28],S:[198,46],P:[180,88],K:[198,132],A:[185,176],K2:[162,134],A2:[128,176],E:[230,56],W:[250,52]}},
+alonga_p:{a:{...FR,E:[240,46],W:[246,16],E2:[110,76],W2:[104,108]},b:{...FR,E:[240,46],W:[246,16],E2:[110,76],W2:[104,108],H:[138,24],S:[142,42]}},
+pernas:{lying:1,a:{H:[160,158],S:[190,164],P:[236,164],K:[244,114],A:[248,64],E:[210,166],W:[230,168]},b:{H:[160,158],S:[190,164],P:[236,164],K:[246,118],A:[248,70],E:[210,166],W:[230,168]}}
+};
+const KEYS=["H","S","E","W","E2","W2","P","K","A","K2","A2"];
+const FALL={E2:"E",W2:"W",K2:"K",A2:"A"};
+function norm(po,lying){const o={};for(const k of KEYS){const v=po[k]||po[FALL[k]];o[k]=[v[0],v[1]+(lying?12:0)]}return o}
+function lerpPose(a,b,t){const o={};for(const k of KEYS)o[k]=[a[k][0]+(b[k][0]-a[k][0])*t,a[k][1]+(b[k][1]-a[k][1])*t];return o}
+const SEG=[["S","P",0],["S","H",0],["S","E2",1],["E2","W2",1],["P","K2",1],["K2","A2",1],["S","E",0],["E","W",0],["P","K",0],["K","A",0]];
+function figSVG(id,which){
+  const d=POSES[id];
+  const wall='<rect x="250" y="-10" width="14" height="196" fill="#c9d9ce"/><line x1="250" y1="-10" x2="250" y2="186" stroke="#8aa394" stroke-width="3"/><rect x="0" y="180" width="300" height="6" fill="#d3e4d9"/><text x="272" y="100" font-size="13" fill="#5c6f64" text-anchor="middle" transform="rotate(90 272 100)">PAREDE</text>';
+  let g='';
+  for(const [a,b,far] of SEG)g+=`<line data-a="${a}" data-b="${b}" stroke="${far?"#7fbf9b":"#006437"}" stroke-width="9" stroke-linecap="round"/>`;
+  g+='<circle data-h="1" r="11" fill="#006437"/>';
+  return `<svg class="fig" viewBox="0 -10 300 200" role="img" aria-label="Ilustração animada: ${EX[id].nome}" data-id="${id}" data-w="${which||""}">${wall}${g}</svg>`}
+const reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setPose(svg,pose){
+  svg.querySelectorAll("line[data-a]").forEach(l=>{const a=pose[l.dataset.a],b=pose[l.dataset.b];l.setAttribute("x1",a[0]);l.setAttribute("y1",a[1]);l.setAttribute("x2",b[0]);l.setAttribute("y2",b[1])});
+  const c=svg.querySelector("circle[data-h]");c.setAttribute("cx",pose.H[0]);c.setAttribute("cy",pose.H[1])}
+function figHTML(id){
+  if(reduz)return `<div class="figs">${figSVG(id,"a")}${figSVG(id,"b")}</div><p class="figdica">Começo e fim do movimento</p>`;
+  return figSVG(id)+`<p class="figdica">Toque na figura para pausar ou continuar</p>`}
+const paused=new WeakSet();
+function tick(t){
+  document.querySelectorAll("svg.fig").forEach(svg=>{
+    const id=svg.dataset.id,d=POSES[id],a=norm(d.a,d.lying),b=norm(d.b,d.lying),w=svg.dataset.w;
+    if(w){setPose(svg,w==="a"?a:b);return}
+    if(paused.has(svg)&&svg._k!==undefined)return;
+    const T=3200,ph=(t%T)/T;let k=ph<.5?ph*2:(1-ph)*2;k=k<.15?0:k>.85?1:(k-.15)/.7;k=.5-.5*Math.cos(Math.PI*k);
+    svg._k=k;setPose(svg,lerpPose(a,b,k))});
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("svg.fig");if(s&&!s.dataset.w){if(paused.has(s))paused.delete(s);else paused.add(s)}});
+function corpo(id){
+  const e=EX[id],q=encodeURIComponent("pilates na parede "+e.nome+" para iniciantes");
+  return `<div class="corpo">${figHTML(id)}<p class="muted">${e.desc}</p><ol>${e.passos.map(p=>`<li>${p}</li>`).join("")}</ol><div class="dica">💡 ${e.dica}</div><div class="evitar">⛔ ${EV[id]}</div><a class="vid" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Ver vídeo de exemplo no YouTube</a></div>`}
+
+// reps por semana
+const S1=[["aquec","1 min"],["desce","5 vezes"],["cadeira","15 seg × 2"],["flex","8 vezes"],["ponte","8 vezes"],["alonga_c","20 seg cada"],["pernas","2 min"]];
+const S2=[["aquec","2 min"],["desce","6 vezes"],["cadeira","25 seg × 2"],["flex","10 vezes"],["ponte","10 vezes"],["lateral","8 cada lado"],["calc","10 vezes"],["alonga_p","20 seg cada"],["pernas","2 min"]];
+const S3=[["aquec","2 min"],["anjo","8 vezes"],["cadeira","35 seg × 3"],["flex","12 vezes"],["ponte","12 vezes"],["circulos","6 cada sentido"],["cem","3 ciclos"],["flamingo","20 seg cada"],["alonga_c","30 seg cada"],["pernas","3 min"]];
+const S4=[["aquec","2 min"],["anjo","10 vezes"],["cadeira","45 seg × 3"],["flex","15 vezes"],["ponte","15 vezes"],["lateral","12 cada lado"],["prancha","20 seg × 2"],["toque","10 cada"],["torcao","8 cada lado"],["flamingo","30 seg cada"],["alonga_p","30 seg cada"],["pernas","3 min"]];
+const DESC=[["aquec","2 min"],["desce","5 vezes"],["torcao","6 cada lado"],["alonga_c","30 seg cada"],["alonga_p","30 seg cada"],["pernas","5 min"]];
+const SEMS=[S1,S2,S3,S4];
+const dias=[];
+for(let d=1;d<=30;d++){
+  const descanso=(d%7===0)&&d<=28;
+  let sem=Math.min(Math.floor((d-1)/7),3);
+  let titulo,lista;
+  if(descanso){titulo="Dia leve: alongar e relaxar";lista=DESC}
+  else if(d===29){titulo="Quase lá! Repita a semana 4";lista=S4}
+  else if(d===30){titulo="Dia 30: treino da vitória 🎉";lista=S4.map(([a,b])=>[a,b])}
+  else{titulo=["Semana 1: começando devagar","Semana 2: ganhando força","Semana 3: mais firmeza","Semana 4: mais desafio"][sem];lista=SEMS[sem]}
+  dias.push({d,descanso,titulo,lista,sem:d>=29?4:sem+1});
+}
+const KEY="tiaLuPilates30";
+let st={feitos:{},ex:{}};
+try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
+function salvar(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+let aba="plano",sel=null;
+const app=document.getElementById("app");
+const nFeitos=()=>Object.keys(st.feitos).length;
+function proximo(){for(const x of dias)if(!st.feitos[x.d])return x.d;return 30}
+function exHTML(id,reps,i,d){
+  const e=EX[id],k=d+"-"+id,f=st.ex[k]?" feito":"";
+  return `<details class="ex${f}"><summary><span class="n">${i+1}</span><span class="t"><b>${e.nome}</b><span>${reps}</span></span><span class="chk" data-k="${k}">${st.ex[k]?"✓":""}</span></summary>${corpo(id)}</details>`}
+function render(){
+  document.getElementById("t1").className=aba==="plano"?"on":"";
+  document.getElementById("t2").className=aba==="ex"?"on":"";
+  if(aba==="ex"){
+    app.innerHTML=`<h1>Todos os exercícios</h1><p class="muted">Toque em um exercício para ver como fazer.</p>`+Object.keys(EX).map((id,i)=>{const e=EX[id];return `<details class="ex"><summary><span class="n">${i+1}</span><span class="t"><b>${e.nome}</b></span></summary>${corpo(id)}</details>`}).join("");
+    return}
+  if(sel){
+    const x=dias[sel-1],ok=st.feitos[sel];
+    app.innerHTML=`<button class="sec" id="voltar">← Voltar ao calendário</button><h1>Dia ${x.d}</h1><h2>${x.titulo}</h2><p class="muted">Faça no seu ritmo, com calma. Respire sempre, sem prender o ar.</p>`+x.lista.map(([id,r],i)=>exHTML(id,r,i,x.d)).join("")+`<div class="row" style="margin-top:18px"><button class="${ok?"sec":"ok"}" id="fim" style="flex:1">${ok?"Desmarcar este dia":"✓ Terminei o dia "+x.d}</button></div>${sel<30?`<div class="row" style="margin-top:10px"><button class="sec" id="prox" style="flex:1">Ir para o dia ${sel+1} →</button></div>`:""}`;
+    return}
+  const n=nFeitos(),p=proximo();
+  let h=`<h1>Tia Lu do Pilates</h1><p class="muted" style="font-size:22px;font-weight:700;margin-top:0">Pilates na parede · 30 dias</p><p class="muted">Um passo de cada vez. Exercícios suaves, de baixo impacto.</p>
+  <div class="card"><h3>${n===30?"Você conseguiu! 🎉":n+" de 30 dias feitos"}</h3><div class="bar"><i style="width:${n/30*100}%"></i></div>
+  ${n===30?`<p class="festa">Parabéns! Os 30 dias estão completos. Que orgulho!</p>`:`<button id="hoje" style="width:100%">Treino de hoje: Dia ${p}</button>`}</div>
+  <div class="card"><h3>🛡 Proteja sua coluna</h3><ul class="seg"><li><b>Postura certa:</b> coluna longa e alinhada, nuca em linha com as costas, ombros soltos, barriga levemente firme.</li><li><b>Devagar:</b> nenhum movimento brusco, nem "puxões". Qualidade vale mais que quantidade.</li><li><b>Respire:</b> nunca prenda o ar.</li><li><b>Lombar:</b> não deixe a lombar afundar nem arquear demais.</li></ul><p><b>🛑 Pare e descanse se sentir:</b> dor aguda nas costas, dor que desce pela perna, formigamento ou dormência, tontura ou falta de ar. Se a dor continuar ou houver dor no peito, procure atendimento médico.</p></div>
+  <div class="card aviso"><b>⚠ Antes de começar</b><p>Converse com seu médico, principalmente se tiver problemas de coluna, joelho, pressão ou osteoporose. Pare se sentir dor, tontura ou falta de ar. Use calçado antiderrapante ou fique descalça em piso firme.</p></div>`;
+  for(let w=1;w<=5;w++){
+    const ds=dias.filter(x=>x.sem===w);if(!ds.length)continue;
+    h+=`<div class="sem">${w<5?"Semana "+w:"Reta final"}</div><div class="grid">`+ds.map(x=>`<button class="dia${st.feitos[x.d]?" feito":""}${x.d===p&&n<30?" hoje":""}${x.descanso?" descanso":""}" data-d="${x.d}">${st.feitos[x.d]?"✓":x.d}<small>${st.feitos[x.d]?"dia "+x.d:(x.descanso?"leve":"dia")}</small></button>`).join("")+`</div>`}
+  h+=`<p style="margin-top:24px"><button class="sec" id="zerar">Recomeçar do zero</button></p>`;
+  app.innerHTML=h}
+app.addEventListener("click",e=>{
+  const t=e.target;
+  const chk=t.closest(".chk");
+  if(chk){e.preventDefault();const k=chk.dataset.k;if(st.ex[k])delete st.ex[k];else st.ex[k]=1;salvar();chk.textContent=st.ex[k]?"✓":"";chk.closest(".ex").classList.toggle("feito",!!st.ex[k]);return}
+  const dia=t.closest("[data-d]");
+  if(dia){sel=+dia.dataset.d;render();scrollTo(0,0);return}
+  if(t.id==="hoje"){sel=proximo();render();scrollTo(0,0)}
+  else if(t.id==="voltar"){sel=null;render()}
+  else if(t.id==="fim"){if(st.feitos[sel])delete st.feitos[sel];else st.feitos[sel]=1;salvar();const d=sel;sel=null;render();scrollTo(0,0)}
+  else if(t.id==="prox"){sel++;render();scrollTo(0,0)}
+  else if(t.id==="zerar"){t.id="zerar2";t.textContent="Toque de novo para confirmar";t.className="";}
+  else if(t.id==="zerar2"){st={feitos:{},ex:{}};salvar();render()}
+});
+document.getElementById("t1").onclick=()=>{aba="plano";sel=null;render()};
+document.getElementById("t2").onclick=()=>{aba="ex";render();scrollTo(0,0)};
+render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+</script>
+</body>
+</html>
